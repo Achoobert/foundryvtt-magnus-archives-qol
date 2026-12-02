@@ -51,7 +51,7 @@ Cypress.Commands.add("confirmWorldMigrationIfShown", () => {
 });
 
 Cypress.Commands.add("launchTestWorldFromSetup", (worldTitle) => {
-  const name = worldTitle ?? Cypress.env("FOUNDRY_WORLD") ?? "cypher_magnus_archives";
+  const name = worldTitle ?? Cypress.env("FOUNDRY_WORLD") ?? "magnusarchivesv1";
   cy.url().then((url) => {
     if (url.includes("/join")) {
       cy.log("World already running (join page) — skip setup launch");

@@ -1,0 +1,14 @@
+_id: w97mSAqa7WsFPUzT
+name: End Horror
+type: script
+img: icons/svg/sun.svg
+scope: global
+command: |-
+  // GM only. Ends Horror Mode: back to level 1, normal intrusions, overlay cleared.
+  await game.modules.get("magnus-archives-qol").api.horror.end();
+folder: null
+sort: 300000
+ownership:
+  default: 0
+flags: {}
+_key: '!macros!w97mSAqa7WsFPUzT'

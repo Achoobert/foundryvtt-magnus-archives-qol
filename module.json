@@ -21,6 +21,33 @@
       "path": "lang/en.json"
     }
   ],
+  "packs": [
+    {
+      "name": "gm-macros",
+      "label": "GM Macros",
+      "path": "packs/gm-macros",
+      "type": "Macro",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Magnus Archives",
+      "sorting": "m",
+      "color": "#3b0d0d",
+      "packs": [],
+      "folders": [
+        {
+          "name": "Game Master",
+          "sorting": "m",
+          "packs": ["gm-macros"]
+        }
+      ]
+    }
+  ],
   "relationships": {
     "systems": [
       {

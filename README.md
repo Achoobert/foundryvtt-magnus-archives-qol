@@ -1,6 +1,6 @@
 # Magnus Archives QoL for Cypher System
 
-Opinionated Foundry VTT module that sets up the [Cypher System](https://github.com/mrkwnzl/cyphersystem-foundryvtt) for a Magnus Archives game. Needs to be added to <https://foundryvtt.com/packages/cyphersystem/>
+Opinionated Foundry VTT module that sets up the [Cypher System](https://github.com/mrkwnzl/cyphersystem-foundryvtt) for a Magnus Archives game.
 
 Much thanks to the actual maintainers. This essentially a playlist of other mods, changing some settings, and re-labeling some UI to make the system more intuitive for those starting with the MG.
 
@@ -35,3 +35,5 @@ pnpm test:quench:sync    # copy tests/quench into Data/modules/magnus-archives-q
 pnpm test:e2e            # headless Cypress: runs every Quench batch in the test world
 pnpm format
 ```
+
+The test world (`testWorldName`, default `magnusarchivesv1`) must run the `cyphersystem` system and have these enabled: this module, `dice-calculator`, `dice-so-nice`, `modern-names`, `quench`, `magnus-archives-qol-quench-tests`.

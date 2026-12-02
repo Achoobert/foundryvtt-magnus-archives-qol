@@ -4,6 +4,7 @@ import registerSettingsBatch from "./batches/settings.js";
 import registerLocalizationBatch from "./batches/localization.js";
 import registerStressBatch from "./batches/stress.js";
 import registerLandingBatch from "./batches/landing.js";
+import registerPacksBatch from "./batches/packs.js";
 
 const BATCH_REGISTRARS = [
   registerModuleBatch,
@@ -11,7 +12,8 @@ const BATCH_REGISTRARS = [
   registerSettingsBatch,
   registerLocalizationBatch,
   registerStressBatch,
-  registerLandingBatch
+  registerLandingBatch,
+  registerPacksBatch
 ];
 
 Hooks.on("quenchReady", (quench) => {

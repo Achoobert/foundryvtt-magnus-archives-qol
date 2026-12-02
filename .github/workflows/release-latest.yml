@@ -1,0 +1,88 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      # No build step: packs/ is compiled from yml_source/ locally and
+      # committed (yml_source/ is gitignored), and scripts/styles ship as-is.
+
+      # The previously released module.json is the source for the patch number:
+      # each push to main releases patch + 1. If the repo module.json bumps
+      # major.minor, that wins and patch restarts at 0. The repo file is not
+      # committed back.
+      - name: Compute Next Version
+        id: get_version_from_manifest
+        run: |
+          repo_version=$(jq -r '.version' module.json)
+          IFS='.' read -r repo_major repo_minor _ <<< "$repo_version"
+
+          released_version=$(curl -fsSL \
+            "${{ github.server_url }}/${{ github.repository }}/releases/latest/download/module.json" \
+            | jq -r '.version // empty' || true)
+
+          if [ -n "$released_version" ]; then
+            IFS='.' read -r old_major old_minor old_patch <<< "$released_version"
+          fi
+
+          if [ "${old_major:-}" = "$repo_major" ] && [ "${old_minor:-}" = "$repo_minor" ]; then
+            version="${repo_major}.${repo_minor}.$((10#${old_patch:-0} + 1))"
+          else
+            version="${repo_major}.${repo_minor}.0"
+          fi
+
+          echo "Released version: ${released_version:-none}; repo: ${repo_version}; next: ${version}"
+          echo "version=$version" >> $GITHUB_OUTPUT
+          echo "tag=v$version" >> $GITHUB_OUTPUT
+
+          # Stamp the version before packaging so the zip and the release
+          # manifest both carry it.
+          jq --arg version "$version" '.version = $version' module.json > module.json.tmp
+          mv module.json.tmp module.json
+
+      - name: Prepare release manifest and module archive
+        run: |
+          version="${{ steps.get_version_from_manifest.outputs.version }}"
+          repo="${{ github.server_url }}/${{ github.repository }}"
+          manifest_url="${repo}/releases/latest/download/module.json"
+          download_url="${repo}/releases/download/v${version}/module.zip"
+
+          jq \
+            --arg manifest "$manifest_url" \
+            --arg download "$download_url" \
+            '.manifest = $manifest | .download = $download' \
+            ./module.json > ./module-release.json
+
+          # Ship the manifest URL inside the zip too, so the installed module
+          # can check releases/latest for updates.
+          staging=$(mktemp -d)
+          cp ./module-release.json "$staging/module.json"
+          cp LICENSE.md README.md "$staging/"
+          cp -r scripts styles packs assets lang "$staging/"
+          (cd "$staging" && zip -r "$GITHUB_WORKSPACE/module.zip" .)
+
+          mv ./module-release.json ./module.json
+
+      - name: Create or Update Release
+        uses: ncipollo/release-action@v1
+        with:
+          allowUpdates: true
+          makeLatest: true
+          commit: ${{ github.sha }}
+          name: v${{ steps.get_version_from_manifest.outputs.version }}
+          tag: v${{ steps.get_version_from_manifest.outputs.version }}
+          artifacts: "./module.json, ./module.zip"
+          token: ${{ secrets.GITHUB_TOKEN }}

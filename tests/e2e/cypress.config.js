@@ -13,7 +13,7 @@ try {
 
 const baseUrl = process.env.FOUNDRY_BASE_URL || fvttConfig?.baseURL || "http://localhost:30000";
 const adminPassword = process.env.FOUNDRY_ADMIN_KEY || process.env.FOUNDRY_PASSWORD || fvttConfig?.adminPassword || "";
-const foundryWorld = process.env.FOUNDRY_WORLD || fvttConfig?.testWorldName || "cypher_magnus_archives";
+const foundryWorld = process.env.FOUNDRY_WORLD || fvttConfig?.testWorldName || "magnusarchivesv1";
 const gmPassword = process.env.FOUNDRY_GM_PASSWORD || fvttConfig?.gmPassword || "";
 
 const isCiRun = process.env.CI === "true" || process.env.CYPRESS_CI === "1";

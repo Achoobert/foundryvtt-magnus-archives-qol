@@ -1,0 +1,14 @@
+_id: ei0PvOg4YO23iWfz
+name: Increase Horror
+type: script
+img: icons/svg/skull.svg
+scope: global
+command: |-
+  // GM only. Raises Horror Mode by one (max 20): wider GM intrusion range, heavier screen overlay.
+  await game.modules.get("magnus-archives-qol").api.horror.increase(1);
+folder: null
+sort: 100000
+ownership:
+  default: 0
+flags: {}
+_key: '!macros!ei0PvOg4YO23iWfz'
