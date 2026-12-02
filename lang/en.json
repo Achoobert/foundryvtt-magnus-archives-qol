@@ -5,6 +5,7 @@
   "CYPHERSYSTEM.AddGMI": "Raise Horror Mode by 1",
   "CYPHERSYSTEM.ResetGMI": "End Horror Mode",
   "CYPHERSYSTEM.CurrentGMIRange": "Horror Mode: GM Intrusion on 1–{gmiRange}.",
+  "MAGNUS_QOL.Pause": "The Magnus Archives",
   "MAGNUS_QOL.Locked": "Locked by Magnus Archives QoL.",
   "MAGNUS_QOL.Errors.GMOnly": "Only a GM can change Horror Mode.",
   "MAGNUS_QOL.Notify.Rises": "Horror rises to {level}.",

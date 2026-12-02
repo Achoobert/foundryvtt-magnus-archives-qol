@@ -1,4 +1,4 @@
-import {FORCED_SETTINGS, SYSTEM_ID} from "./constants.mjs";
+import {DEFAULT_SETTINGS, FORCED_SETTINGS, SYSTEM_ID} from "./constants.mjs";
 
 const FORCED_KEYS = new Map(Object.entries(FORCED_SETTINGS).map(([key, value]) => [`${SYSTEM_ID}.${key}`, value]));
 
@@ -16,6 +16,15 @@ export async function applyForcedSettings() {
 
 function rootElement(html) {
   return html instanceof HTMLElement ? html : html?.[0];
+}
+
+/** Change the default of base system settings. Runs at init, after the system registers them. */
+export function applyDefaultSettings() {
+  for (const [key, value] of Object.entries(DEFAULT_SETTINGS)) {
+    const config = game.settings.settings.get(`${SYSTEM_ID}.${key}`);
+    if (config) config.default = value;
+    else console.warn(`${SYSTEM_ID}.${key} is not registered; default not changed.`);
+  }
 }
 
 export function registerForcedSettingsHooks() {

@@ -18,3 +18,12 @@ export const FORCED_SETTINGS = Object.freeze({
 /** Scene compendium in the base system and the scene to prefer from it. */
 export const LANDING_SCENE_PACK = `${SYSTEM_ID}.scenes`;
 export const LANDING_SCENE_NAME = "Tabletop";
+
+/**
+ * Base system settings whose default this module changes. Unlike FORCED_SETTINGS
+ * these stay editable: a world that already picked a value keeps it.
+ */
+export const DEFAULT_SETTINGS = Object.freeze({
+  // Sheet Customization background for actor sheets.
+  sheetCustomizationBackgroundImage: "paper"
+});

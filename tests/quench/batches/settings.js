@@ -28,6 +28,13 @@ export default function register(quench) {
           assert.isTrue(restored, "module should revert the change");
         });
       });
+
+      describe("changed base system defaults", () => {
+        it("defaults the sheet background to paper", () => {
+          const config = game.settings.settings.get(`${SYSTEM_ID}.sheetCustomizationBackgroundImage`);
+          assert.strictEqual(config?.default, "paper");
+        });
+      });
     },
     {displayName: "Magnus QoL: forced settings"}
   );

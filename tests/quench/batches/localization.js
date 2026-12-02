@@ -17,6 +17,16 @@ export default function register(quench) {
           assert.include(tool.icon, "fa-skull");
         });
       });
+
+      describe("pause banner", () => {
+        it("shows the owl and the show title", async () => {
+          await ui.pause.render({force: true});
+          const img = ui.pause.element.querySelector("img");
+          assert.include(img.getAttribute("src"), "magnus-archives-qol/styles/owl.svg");
+          assert.isFalse(img.classList.contains("fa-spin"));
+          assert.equal(ui.pause.element.querySelector("figcaption").textContent, "The Magnus Archives");
+        });
+      });
     },
     {displayName: "Magnus QoL: naming"}
   );
