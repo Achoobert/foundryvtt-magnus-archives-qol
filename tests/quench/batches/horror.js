@@ -17,19 +17,37 @@ export default function register(quench) {
       let originalLevel = 1;
 
       describe("overlay state", () => {
-        it("ramps each effect in at its threshold", () => {
+        it("is off at level 1 and starts at level 2", () => {
           const state = api().horrorOverlayState;
-          const at = (level) => state(level);
-          assert.equal(at(1).vignette, 0);
-          assert.isAbove(at(2).vignette, 0);
-          assert.equal(at(2).blood, 0);
-          assert.isAbove(at(3).blood, 0);
-          assert.equal(at(5).static, 0);
-          assert.isAbove(at(6).static, 0);
-          assert.equal(at(11).glitch, 0);
-          assert.isAbove(at(12).glitch, 0);
-          const max = at(20);
-          assert.deepInclude(max, {vignette: 1, blood: 1, static: 1, glitch: 1, bloodCount: 12});
+          assert.deepInclude(state(1), {vignette: 0, blood: 0, static: 0, glitch: 0, bloodCount: 0});
+          const start = state(2);
+          assert.isAbove(start.vignette, 0, "vignette at 2");
+          assert.isAbove(start.blood, 0, "blood at 2");
+          assert.isAbove(start.static, 0, "static at 2");
+          assert.equal(start.glitch, 0, "glitch waits until 6");
+          assert.isAbove(state(6).glitch, 0, "glitch at 6");
+        });
+
+        it("reaches full strength at level 10", () => {
+          assert.deepInclude(api().horrorOverlayState(10), {
+            vignette: 1,
+            blood: 1,
+            static: 1,
+            glitch: 1,
+            bloodCount: 12
+          });
+        });
+
+        it("only the vignette grows from 10 to 20", () => {
+          const state = api().horrorOverlayState;
+          const full = state(10);
+          let previous = full.vignette;
+          for (let level = 11; level <= 20; level += 1) {
+            const s = state(level);
+            assert.isAbove(s.vignette, previous, `vignette grows at ${level}`);
+            assert.include(s, {blood: full.blood, static: full.static, glitch: full.glitch, bloodCount: 12});
+            previous = s.vignette;
+          }
         });
 
         it("clamps out of range levels", () => {
@@ -77,10 +95,9 @@ export default function register(quench) {
         it("adds effects as horror rises", async function () {
           if (!game.user.isGM) this.skip();
           const expected = [
-            [2, ["data-vignette"], ["data-blood"]],
-            [3, ["data-vignette", "data-blood"], ["data-static"]],
-            [6, ["data-static"], ["data-glitch"]],
-            [12, ["data-glitch"], []]
+            [2, ["data-vignette", "data-blood", "data-static"], ["data-glitch"]],
+            [5, ["data-vignette", "data-blood", "data-static"], ["data-glitch"]],
+            [6, ["data-glitch"], []]
           ];
           for (const [level, on, off] of expected) {
             assert.isTrue(await setLevelAndWait(level), `layer should reach level ${level}`);
@@ -89,11 +106,21 @@ export default function register(quench) {
           }
         });
 
-        it("fills in everything at level 20", async function () {
+        it("fills in everything at level 10", async function () {
           if (!game.user.isGM) this.skip();
-          assert.isTrue(await setLevelAndWait(20));
+          assert.isTrue(await setLevelAndWait(10));
           assert.equal(layer().querySelectorAll(".horror-blood-splat").length, 12);
           assert.exists(layer().querySelector("canvas.horror-static"));
+        });
+
+        it("keeps darkening the vignette up to level 20", async function () {
+          if (!game.user.isGM) this.skip();
+          assert.isTrue(await setLevelAndWait(10));
+          const at10 = Number(layer().style.getPropertyValue("--horror-vignette"));
+          assert.isTrue(await setLevelAndWait(20));
+          const at20 = Number(layer().style.getPropertyValue("--horror-vignette"));
+          assert.isAbove(at20, at10);
+          assert.equal(layer().querySelectorAll(".horror-blood-splat").length, 12);
         });
 
         it("drops an effect when the GM switches it off", async function () {

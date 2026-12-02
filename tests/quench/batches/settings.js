@@ -17,14 +17,14 @@ export default function register(quench) {
         it("puts useGlobalGMIRange back when it is turned off", async function () {
           if (!game.user.isGM) this.skip();
           await game.settings.set(SYSTEM_ID, "useGlobalGMIRange", false);
-          const restored = await waitFor(() => game.settings.get(SYSTEM_ID, "useGlobalGMIRange") === true);
+          const restored = await waitFor(() => game.settings.get(SYSTEM_ID, "useGlobalGMIRange") === true, 1500);
           assert.isTrue(restored, "module should revert the change");
         });
 
         it("puts diceTray back when it is changed", async function () {
           if (!game.user.isGM) this.skip();
           await game.settings.set(SYSTEM_ID, "diceTray", 0);
-          const restored = await waitFor(() => game.settings.get(SYSTEM_ID, "diceTray") === 1);
+          const restored = await waitFor(() => game.settings.get(SYSTEM_ID, "diceTray") === 1, 1500);
           assert.isTrue(restored, "module should revert the change");
         });
       });

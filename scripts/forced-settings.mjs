@@ -20,13 +20,16 @@ function rootElement(html) {
 
 export function registerForcedSettingsHooks() {
   // Someone flipped a pinned setting (settings window, GMI form toggle, macro): put it back.
-  Hooks.on("updateSetting", (setting) => {
+  // A setting still at its default has no document yet, so its first write is a create.
+  const revert = (setting) => {
     if (!FORCED_KEYS.has(setting?.key)) return;
     if (!isResponsibleGM()) return;
     const [, key] = setting.key.split(".");
     const pinned = FORCED_KEYS.get(setting.key);
     if (game.settings.get(SYSTEM_ID, key) !== pinned) void game.settings.set(SYSTEM_ID, key, pinned);
-  });
+  };
+  Hooks.on("createSetting", revert);
+  Hooks.on("updateSetting", revert);
 
   // Lock the pinned inputs in Configure Settings.
   Hooks.on("renderSettingsConfig", (_app, html) => {
