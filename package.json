@@ -1,0 +1,22 @@
+{
+  "name": "magnus-archives-qol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Opinionated Magnus Archives module for the Cypher System in Foundry VTT.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev:sync": "node dev/dev-sync.mjs",
+    "watch": "node dev/watch.mjs",
+    "test:quench:sync": "node dev/sync-quench-module.mjs",
+    "test": "pnpm dev:sync && pnpm test:quench:sync && pnpm test:e2e",
+    "test:e2e": "pnpm --filter magnus-archives-qol-e2e run tests:ci",
+    "test:e2e:open": "pnpm --filter magnus-archives-qol-e2e run tests",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.74.0"
+  },
+  "packageManager": "pnpm@11.19.0"
+}

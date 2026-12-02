@@ -1,0 +1,12 @@
+node_modules/
+.pnpm-store/
+*.log
+.DS_Store
+
+# Local Foundry dev config (copy fvtt.config.example.js)
+/fvtt.config.js
+
+# Cypress artifacts
+tests/e2e/cypress/videos/
+tests/e2e/cypress/screenshots/
+tests/e2e/cypress/downloads/

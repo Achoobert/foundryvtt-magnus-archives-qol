@@ -1,0 +1,22 @@
+{
+  "CYPHERSYSTEM.GMIRange": "Horror Mode",
+  "CYPHERSYSTEM.GlobalGMIRange": "Horror Mode (all PCs)",
+  "CYPHERSYSTEM.SubtractGMI": "Ease Horror Mode by 1",
+  "CYPHERSYSTEM.AddGMI": "Raise Horror Mode by 1",
+  "CYPHERSYSTEM.ResetGMI": "End Horror Mode",
+  "CYPHERSYSTEM.CurrentGMIRange": "Horror Mode: GM Intrusion on 1–{gmiRange}.",
+  "MAGNUS_QOL.Locked": "Locked by Magnus Archives QoL.",
+  "MAGNUS_QOL.Errors.GMOnly": "Only a GM can change Horror Mode.",
+  "MAGNUS_QOL.Notify.Rises": "Horror rises to {level}.",
+  "MAGNUS_QOL.Notify.Eases": "Horror eases to {level}.",
+  "MAGNUS_QOL.Notify.Ended": "Horror Mode ends.",
+  "MAGNUS_QOL.Notify.LandingScene": "Imported landing scene \"{name}\".",
+  "MAGNUS_QOL.Overlay.Vignette.Name": "Horror Overlay: Dark Vignette",
+  "MAGNUS_QOL.Overlay.Vignette.Hint": "Screen edges darken and close in as Horror Mode rises (from 2).",
+  "MAGNUS_QOL.Overlay.Blood.Name": "Horror Overlay: Blood",
+  "MAGNUS_QOL.Overlay.Blood.Hint": "Blood splatters creep in around the screen edges as Horror Mode rises (from 3).",
+  "MAGNUS_QOL.Overlay.Static.Name": "Horror Overlay: VCR Static",
+  "MAGNUS_QOL.Overlay.Static.Hint": "Tape grain, scanlines and a rolling tracking band cover the map (from 6).",
+  "MAGNUS_QOL.Overlay.Glitch.Name": "Horror Overlay: Tracking Glitches",
+  "MAGNUS_QOL.Overlay.Glitch.Hint": "Brief tape tears flash across the map, more often as Horror Mode rises (from 12). Skipped for users with Photosensitivity Mode or reduced motion."
+}

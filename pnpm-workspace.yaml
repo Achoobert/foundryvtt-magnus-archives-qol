@@ -1,0 +1,11 @@
+packages:
+  - "."
+  - "tests/e2e"
+
+allowBuilds:
+  cypress: true
+
+onlyBuiltDependencies:
+  - "cypress"
+
+confirmModulesPurge: false

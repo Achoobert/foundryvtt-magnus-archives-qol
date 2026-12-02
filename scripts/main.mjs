@@ -1,0 +1,38 @@
+import {MODULE_ID, SYSTEM_ID} from "./constants.mjs";
+import {applyForcedSettings, registerForcedSettingsHooks} from "./forced-settings.mjs";
+import {createHorrorApi, initializeHorrorOverlay} from "./horror/horror-controller.mjs";
+import {horrorOverlayState} from "./horror/horror-overlay-state.mjs";
+import {ensureLandingScene} from "./landing-scene.mjs";
+import {registerSceneControlHooks} from "./scene-controls.mjs";
+import {registerSettings} from "./settings.mjs";
+import {enableStressOnExistingPCs, registerStressHooks} from "./stress.mjs";
+
+const isCypher = () => game.system.id === SYSTEM_ID;
+
+Hooks.once("init", () => {
+  if (!isCypher()) {
+    console.warn(`${MODULE_ID} | needs the ${SYSTEM_ID} system; staying off.`);
+    return;
+  }
+  registerSettings();
+  registerForcedSettingsHooks();
+  registerStressHooks();
+  registerSceneControlHooks();
+
+  const module = game.modules.get(MODULE_ID);
+  module.api = Object.freeze({horror: createHorrorApi(), horrorOverlayState});
+});
+
+Hooks.once("ready", async () => {
+  if (!isCypher()) return;
+  initializeHorrorOverlay();
+  try {
+    await applyForcedSettings();
+    await enableStressOnExistingPCs();
+    await ensureLandingScene();
+  } catch (error) {
+    console.error(`${MODULE_ID} | setup failed`, error);
+  }
+  // Refresh scene controls so the renamed button shows without a reload.
+  ui.controls?.render?.();
+});
