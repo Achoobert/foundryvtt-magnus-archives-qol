@@ -1,6 +1,6 @@
 # Magnus Archives QoL for Cypher System
 
-Opinionated Foundry VTT module that sets up the [Cypher System](https://github.com/mrkwnzl/cyphersystem-foundryvtt) for a Magnus Archives game. Needs to be added to <https://foundryvtt.com/packages/cyphersystem/>
+Opinionated Foundry VTT module that sets up the [Cypher System](https://github.com/mrkwnzl/cyphersystem-foundryvtt) for a Magnus Archives game.
 
 Much thanks to the actual maintainers. This essentially a playlist of other mods, changing some settings, and re-labeling some UI to make the system more intuitive for those starting with the MG.
 
