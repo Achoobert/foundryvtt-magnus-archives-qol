@@ -26,4 +26,4 @@ export const TARGET = path.join(DATA_DIR, "modules", MODULE_ID);
 
 // Everything Foundry needs to serve the module. No build step: shipped as-is.
 // Keep in sync with the zip list in the release workflow.
-export const ENTRIES = ["module.json", "scripts", "styles", "lang", "assets", "LICENSE.md", "README.md"];
+export const ENTRIES = ["module.json", "scripts", "styles", "lang", "assets", "packs", "LICENSE.md", "README.md"];

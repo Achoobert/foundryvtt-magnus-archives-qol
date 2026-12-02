@@ -21,6 +21,134 @@
       "path": "lang/en.json"
     }
   ],
+  "packs": [
+    {
+      "name": "descriptors",
+      "label": "Descriptors",
+      "path": "packs/descriptors",
+      "type": "JournalEntry"
+    },
+    {
+      "name": "types",
+      "label": "Types",
+      "path": "packs/types",
+      "type": "JournalEntry"
+    },
+    {
+      "name": "foci",
+      "label": "Foci",
+      "path": "packs/foci",
+      "type": "JournalEntry"
+    },
+    {
+      "name": "type-abilities",
+      "label": "Type Abilities",
+      "path": "packs/type-abilities",
+      "type": "Item",
+      "system": "cyphersystem"
+    },
+    {
+      "name": "focus-abilities",
+      "label": "Focus Abilities",
+      "path": "packs/focus-abilities",
+      "type": "Item",
+      "system": "cyphersystem"
+    },
+    {
+      "name": "skills",
+      "label": "Skills",
+      "path": "packs/skills",
+      "type": "Item",
+      "system": "cyphersystem"
+    },
+    {
+      "name": "example-characters",
+      "label": "Example Characters",
+      "path": "packs/example-characters",
+      "type": "Actor",
+      "system": "cyphersystem"
+    },
+    {
+      "name": "weapons-and-armors",
+      "label": "Weapons & Armor",
+      "path": "packs/weapons-and-armors",
+      "type": "Item",
+      "system": "cyphersystem"
+    },
+    {
+      "name": "equipment",
+      "label": "Equipment",
+      "path": "packs/equipment",
+      "type": "Item",
+      "system": "cyphersystem"
+    },
+    {
+      "name": "cyphers",
+      "label": "Cyphers",
+      "path": "packs/cyphers",
+      "type": "Item",
+      "system": "cyphersystem"
+    },
+    {
+      "name": "cypher-tables",
+      "label": "Cypher Tables",
+      "path": "packs/cypher-tables",
+      "type": "RollTable"
+    },
+    {
+      "name": "artefacts",
+      "label": "Artefacts & Books",
+      "path": "packs/artefacts",
+      "type": "Item",
+      "system": "cyphersystem"
+    },
+    {
+      "name": "npcs",
+      "label": "NPCs & Monsters",
+      "path": "packs/npcs",
+      "type": "Actor",
+      "system": "cyphersystem",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "gm-macros",
+      "label": "GM Macros",
+      "path": "packs/gm-macros",
+      "type": "Macro",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Magnus Archives",
+      "sorting": "m",
+      "color": "#3b0d0d",
+      "packs": [],
+      "folders": [
+        {
+          "name": "Characters",
+          "sorting": "m",
+          "packs": ["descriptors", "types", "foci", "type-abilities", "focus-abilities", "skills", "example-characters"]
+        },
+        {
+          "name": "Gear",
+          "sorting": "m",
+          "packs": ["weapons-and-armors", "equipment", "cyphers", "cypher-tables", "artefacts"]
+        },
+        {
+          "name": "Game Master",
+          "sorting": "m",
+          "packs": ["npcs", "gm-macros"]
+        }
+      ]
+    }
+  ],
   "relationships": {
     "systems": [
       {

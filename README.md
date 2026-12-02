@@ -35,3 +35,5 @@ pnpm test:quench:sync    # copy tests/quench into Data/modules/magnus-archives-q
 pnpm test:e2e            # headless Cypress: runs every Quench batch in the test world
 pnpm format
 ```
+
+The test world (`testWorldName`, default `magnusarchivesv1`) must run the `cyphersystem` system and have these enabled: this module, `dice-calculator`, `dice-so-nice`, `modern-names`, `quench`, `magnus-archives-qol-quench-tests`.

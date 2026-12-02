@@ -1,4 +1,4 @@
-import {cp, mkdir} from "node:fs/promises";
+import {cp, mkdir, rm} from "node:fs/promises";
 import {existsSync} from "node:fs";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
@@ -13,7 +13,11 @@ export async function sync(entries = ENTRIES) {
       console.warn(`Skipping ${entry} (not present).`);
       continue;
     }
-    await cp(source, path.join(TARGET, entry), {recursive: true, force: true});
+    const dest = path.join(TARGET, entry);
+    // LevelDB packs must be replaced whole: copying over an old pack leaves its
+    // MANIFEST/CURRENT behind and Foundry keeps reading the stale data.
+    if (entry === "packs") await rm(dest, {recursive: true, force: true});
+    await cp(source, dest, {recursive: true, force: true});
   }
   console.log(`Synced ${entries.join(", ")} -> ${TARGET}`);
 }

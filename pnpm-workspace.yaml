@@ -3,6 +3,7 @@ packages:
   - "tests/e2e"
 
 allowBuilds:
+  classic-level: true
   cypress: true
 
 onlyBuiltDependencies:
